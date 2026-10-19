@@ -2,6 +2,7 @@ services:
   # https://github.com/Soluto/oidc-server-mock
   # https://github.com/soluto/oidc-server-mock/pkgs/container/oidc-server-mock
   oidc:
+    container_name: oidc
     image: ghcr.io/soluto/oidc-server-mock:9.0.1
     environment:
       ASPNETCORE_ENVIRONMENT: Development

@@ -59,13 +59,15 @@ if ! wp theme list --status=active --quiet; then
     wp theme activate classic
 fi
 
+wp plugin install mcp-adapter --activate
 wp plugin install \
     query-monitor \
     wordpress-beta-tester \
     user-switching
 
-# https://github.com/WordPress/mcp-adapter/blob/trunk/docs/getting-started/README.md
-wp plugin install https://github.com/WordPress/mcp-adapter/releases/latest/download/mcp-adapter.zip --activate
+# Create and protect the debug.log file.
+touch /var/www/html/wp-content/debug.log
+curl --fail --location --silent --output /dev/null http://localhost/wp-content/debug.log && echo -e "# Prevent access debug.log\n<FilesMatch \"^debug\.log\">\n    RedirectMatch 404 .*\n</FilesMatch>" >> /var/www/html/wp-content/.htaccess
 
 wp eval 'wp_mail("you@example.com", "Installation Complete", "WordPress has been successfully installed.");'
 
