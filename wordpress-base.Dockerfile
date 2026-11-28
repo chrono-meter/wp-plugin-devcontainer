@@ -173,6 +173,23 @@ RUN wp cli update --nightly --yes
 
 
 #
+# Setup to logrotate debug.log
+#
+RUN apt-get install -yq logrotate && \
+    { \
+        echo "/var/www/html/wp-content/*.log {"; \
+        echo "    daily"; \
+        echo "    rotate 14"; \
+        echo "    compress"; \
+        echo "    delaycompress"; \
+        echo "    missingok"; \
+        echo "    notifempty"; \
+        echo "    create 0640 www-data www-data"; \
+        echo "}"; \
+    } | tee /etc/logrotate.d/wordpress
+
+
+#
 # Install WordPress
 #
 # @link https://developer.wordpress.org/cli/commands/core/download/

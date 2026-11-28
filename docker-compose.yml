@@ -1,7 +1,7 @@
 include:
   - db-mariadb.docker-compose.yml
   - smtp-mailpit.docker-compose.yml
-  - wp-cron.docker-compose.yml
+  - cron.docker-compose.yml
   - logging-dozzle.docker-compose.yml
 
 
@@ -43,6 +43,19 @@ services:
         condition: service_healthy
       smtp:
         condition: service_healthy
+
+    labels:
+      ofelia.enabled: "true"
+
+      # [Scheduling format](https://pkg.go.dev/github.com/robfig/cron/v3#hdr-CRON_Expression_Format)
+      # Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h".
+      ofelia.job-exec.wp-cron.schedule: "@every ${WP_CRON_INTERVAL:-1m}"
+      ofelia.job-exec.wp-cron.user: "www-data"
+      ofelia.job-exec.wp-cron.command: "wp cron event run --due-now"
+
+      ofelia.job-exec.logrotate.schedule: "@every ${LOGROTATE_INTERVAL:-24h}"
+      ofelia.job-exec.logrotate.user: "root"
+      ofelia.job-exec.logrotate.command: "logrotate /etc/logrotate.conf"
 
 
 configs:
