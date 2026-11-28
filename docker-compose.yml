@@ -30,6 +30,13 @@ services:
       # - "your-ssl.key:/var/www/ssl-cert-snakeoil.key:ro"
       # - "your-ssl.pem:/var/www/ssl-cert-snakeoil.pem:ro"
 
+      # Uncomment the following lines if you want to control outgoing connections using CoreDNS.
+      # - "./coredns.caddyfile:/etc/coredns/Corefile"
+
+    # Uncomment the following lines if you want to control outgoing connections using CoreDNS.
+    # dns:
+    #   - 127.0.0.1
+
     # NOTE: `extends` will remove referenced `depends_on` entries from the base service. You need to redefine them here if necessary.
     depends_on:
       db:

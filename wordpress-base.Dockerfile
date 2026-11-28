@@ -261,3 +261,17 @@ RUN echo "RewriteRule ^(\..*)$ - [F,L]" | tee --append /var/www/html/.htaccess
 
 # Cleanup apt cache
 RUN sudo rm -rf /var/lib/apt/lists/*
+
+
+#
+# Copy coredns
+#
+COPY --from=coredns/coredns:latest /coredns /usr/local/bin/coredns
+RUN { \
+        echo "[program:coredns]"; \
+        echo "command=sudo /usr/local/bin/coredns -conf /etc/coredns/Corefile"; \
+        echo "stdout_logfile=/var/www/coredns.log"; \
+        echo "stderr_logfile=/var/www/coredns.err"; \
+        echo "autorestart=false"; \
+        echo "startretries=1"; \
+    } | sudo tee /etc/supervisor/conf.d/coredns.conf

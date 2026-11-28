@@ -1,0 +1,87 @@
+# Coredns reloads configuration if this file changes.
+
+(allow-domain) {
+    reload 10s
+    forward . 8.8.8.8
+    log
+}
+
+# Allowlist for external domains. (resolve via the internet)
+# Domain and its subdomains are allowed.
+
+# Visual Studio Code-related domains
+visualstudio.com {
+    import allow-domain
+}
+vsassets.io {
+    import allow-domain
+}
+vscode.blob.core.windows.net {
+    import allow-domain
+}
+vscode.download.prss.microsoft.com {
+    import allow-domain
+}
+
+# Debian-related domains
+debian.org {
+    import allow-domain
+}
+debian.map.fastlydns.net {
+    import allow-domain
+}
+
+# WordPress-related domains
+wordpress.org {
+    import allow-domain
+}
+
+# GitHub-related domains
+github.com {
+    import allow-domain
+}
+githubusercontent.com {
+    import allow-domain
+}
+ghcr.io {
+    import allow-domain
+}
+
+# GitLab-related domains
+gitlab.com {
+    import allow-domain
+}
+
+# Bitbucket-related domains
+bitbucket.org {
+    import allow-domain
+}
+
+# Composer-related domains
+packagist.org {
+    import allow-domain
+}
+getcomposer.org {
+    import allow-domain
+}
+
+# npm-related domains
+npmjs.com {
+    import allow-domain
+}
+
+# pnpm-related domains
+get.pnpm.io {
+    import allow-domain
+}
+
+# Other service names are preferentially resolved by Docker's built-in DNS (127.0.0.11)
+
+# All other external communications are refused
+. {
+    reload 10s
+    log
+    template IN ANY {
+        rcode REFUSED
+    }
+}
