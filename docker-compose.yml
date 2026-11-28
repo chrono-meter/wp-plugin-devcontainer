@@ -1,5 +1,6 @@
 include:
   - db-mariadb.docker-compose.yml
+  - adminer.docker-compose.yml
   - smtp-mailpit.docker-compose.yml
   - cron.docker-compose.yml
   - logging-dozzle.docker-compose.yml
