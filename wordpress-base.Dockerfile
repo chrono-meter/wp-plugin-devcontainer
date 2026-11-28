@@ -37,9 +37,14 @@ RUN set -eux; \
         echo ""; \
         echo "[unix_http_server]"; \
         echo "file=/var/www/supervisor.sock"; \
+        echo "chmod=0777"; \
+        echo "username=dummy"; \
+        echo "password=dummy"; \
         echo ""; \
         echo "[supervisorctl]"; \
         echo "serverurl=unix:///var/www/supervisor.sock"; \
+        echo "username=dummy"; \
+        echo "password=dummy"; \
         echo ""; \
         echo "[include]"; \
         echo "files = /etc/supervisor/conf.d/*.conf"; \
