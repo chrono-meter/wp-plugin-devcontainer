@@ -1,7 +1,6 @@
 services:
   # NOTE Be aware of increased resource consumption.
   selenium:
-    container_name: selenium
     build:
       dockerfile_inline: |+
         FROM selenium/standalone-chrome

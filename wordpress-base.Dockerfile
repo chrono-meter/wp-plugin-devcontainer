@@ -230,6 +230,7 @@ RUN git clone https://github.com/nvm-sh/nvm.git "$NVM_DIR" && \
     command -v nvm && \
     nvm install --lts && \
     npm set --global save-exact true && \
+    npm install -g corepack && \
     { \
         echo 'alias yarn="corepack yarn"'; \
         echo 'alias yarnpkg="corepack yarnpkg"'; \

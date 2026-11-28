@@ -1,6 +1,5 @@
 services:
   db:
-    container_name: db
     image: mariadb:${MARIADB_VERSION:-latest}  # https://hub.docker.com/_/mariadb
     volumes:
       # NOTE Without persistent storage, rebuilding dev container will be drop any changes on non host mounted directory.
@@ -8,6 +7,8 @@ services:
     configs:
       - source: mariadb-conf
         target: /etc/mysql/mariadb.conf.d/99-my.cnf
+    env_file:
+      - ".env"
     environment:
       # MariaDB Server Docker Official Image supports `MYSQL_*` variants.
       MYSQL_DATABASE: ${WORDPRESS_DB_NAME:-wordpress}

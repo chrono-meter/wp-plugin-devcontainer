@@ -1,6 +1,5 @@
 services:
   adminer:
-    container_name: adminer
     image: ghcr.io/mvandrew/adminer-autologin
     environment:
       ADMINER_DRIVER: server

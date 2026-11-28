@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Enable user-specified Apache modules.
-if [ -n "$APACHE_EXTRA_MODULES" ]; then
+if [ -n "${APACHE_EXTRA_MODULES:-}" ]; then
     for mod in $APACHE_EXTRA_MODULES; do
         sudo a2enmod "$mod";
     done;

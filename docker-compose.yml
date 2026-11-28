@@ -1,5 +1,5 @@
 include:
-  - db-mysql.docker-compose.yml
+  - db-mariadb.docker-compose.yml
   - smtp-mailpit.docker-compose.yml
   - wp-cron.docker-compose.yml
   - logging-dozzle.docker-compose.yml
@@ -43,7 +43,6 @@ configs:
     content: |+
       apache_modules:
         - mod_rewrite
-  mysql-conf:
+  mariadb-conf:
     content: |+
-      # [mysqld]
-      # You can override MySQL configuration here.
+      # Custom MariaDB configuration goes here.
