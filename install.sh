@@ -1,13 +1,17 @@
 #!/bin/bash
-set -euo pipefail
+set -o xtrace
+set -o errexit
+set -o nounset
+set -o pipefail
 
 # Enable user-specified Apache modules.
 if [ -n "${APACHE_EXTRA_MODULES:-}" ]; then
     for mod in $APACHE_EXTRA_MODULES; do
         sudo a2enmod "$mod";
     done;
+
+    /etc/init.d/apache2 reload || true
 fi
-/etc/init.d/apache2 reload
 
 cd /var/www/html/
 
