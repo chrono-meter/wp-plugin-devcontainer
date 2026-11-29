@@ -9,6 +9,10 @@
 # Allowlist for external domains. (resolve via the internet)
 # Domain and its subdomains are allowed.
 
+# User allowed domains.
+
+# End of user allowed domains
+
 # Visual Studio Code-related domains
 visualstudio.com {
     import allow-domain
@@ -22,6 +26,21 @@ vscode.blob.core.windows.net {
 vscode.download.prss.microsoft.com {
     import allow-domain
 }
+proxy.individual.githubcopilot.com {
+    import allow-domain
+}
+
+# Visual Studio Code telemetry domains (commented out to block telemetry)
+# telemetry.individual.githubcopilot.com {
+#     import allow-domain
+# }
+# mobile.events.data.microsoft.com {
+#     import allow-domain
+# }
+# A/B testing, experimental user features?
+# default.exp-tas.com {
+#     import allow-domain
+# }
 
 # Debian-related domains
 debian.org {

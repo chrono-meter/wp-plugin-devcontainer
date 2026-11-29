@@ -35,6 +35,7 @@ services:
       # - "./coredns.caddyfile:/etc/coredns/Corefile"
 
     # Uncomment the following lines if you want to control outgoing connections using CoreDNS.
+    # https://forums.docker.com/t/docker-dns-change-etc-resolv-conf-file/40617
     # dns:
     #   - 127.0.0.1
 

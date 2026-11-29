@@ -285,6 +285,11 @@ RUN sudo rm -rf /var/lib/apt/lists/*
 #
 COPY --from=coredns/coredns:latest /coredns /usr/local/bin/coredns
 RUN { \
+        echo ". {"; \
+        echo "forward . 127.0.0.11"; \
+        echo "}"; \
+    } | sudo tee /etc/coredns/Corefile
+RUN { \
         echo "[program:coredns]"; \
         echo "command=sudo /usr/local/bin/coredns -conf /etc/coredns/Corefile"; \
         echo "stdout_logfile=/var/www/coredns.log"; \
