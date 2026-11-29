@@ -284,7 +284,8 @@ RUN sudo rm -rf /var/lib/apt/lists/*
 # Copy coredns
 #
 COPY --from=coredns/coredns:latest /coredns /usr/local/bin/coredns
-RUN { \
+RUN sudo mkdir -p /etc/coredns && \
+    { \
         echo ". {"; \
         echo "forward . 127.0.0.11"; \
         echo "}"; \
