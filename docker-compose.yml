@@ -31,6 +31,9 @@ services:
       # - "your-ssl.key:/var/www/ssl-cert-snakeoil.key:ro"
       # - "your-ssl.pem:/var/www/ssl-cert-snakeoil.pem:ro"
 
+      # Database initialization files, `wp import` will be executed after "wp-config.php" is created, if WordPress is not already installed.
+      - "../backup.sql.gz:/init.sql.gz"
+
       # Uncomment the following lines if you want to control outgoing connections using CoreDNS.
       # - "./coredns.caddyfile:/etc/coredns/Corefile"
 
