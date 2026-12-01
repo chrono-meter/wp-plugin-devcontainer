@@ -15,9 +15,17 @@ fi
 
 cd /var/www/html/
 
+is_wp_installed() {
+    # https://developer.wordpress.org/cli/commands/core/is-installed/
+    wp core is-installed \
+        --skip-plugins \
+        --skip-themes \
+        --exec="\$GLOBALS['wp_filter']['enable_loading_object_cache_dropin'][10][] = array( 'accepted_args' => 1, 'function' => '__return_false' );"
+    return $?
+}
+
 # Check if WordPress is already installed. If it is, exit the script.
-# https://developer.wordpress.org/cli/commands/core/is-installed/
-wp core is-installed 2>/dev/null && exit 0 || true
+is_wp_installed && exit 0 || true
 
 # https://developer.wordpress.org/cli/commands/config/create/
 echo "require_once __DIR__ . '/.devcontainer/wp-config-extra.php';" | wp config create \
@@ -31,8 +39,33 @@ echo "require_once __DIR__ . '/.devcontainer/wp-config-extra.php';" | wp config 
     --locale=${WORDPRESS_LOCALE:-en_US} \
     --extra-php
 
+# If "/init.sql.*" exists, import it into the database.
+if [ -f "/init.sql" ]; then
+    wp db import /init.sql
+elif [ -f "/init.sql.gz" ]; then
+    gunzip -c /init.sql.gz | wp db import -
+elif [ -f "/init.sql.bz2" ]; then
+    bunzip2 -c /init.sql.bz2 | wp db import -
+elif [ -f "/init.sql.xz" ]; then
+    xz -dc /init.sql.xz | wp db import -
+elif [ -f "/init.sql.zip" ]; then
+    unzip -p /init.sql.zip | wp db import -
+# elif [ -f "/init.sql.lz4" ]; then
+#     lz4 -dc /init.sql.lz4 | wp db import -
+# elif [ -f "/init.sql.zst" ]; then
+#     zstd -dc /init.sql.zst | wp db import -
+fi
+
+# Check and remove broken "db.php".
+if [ -f "./wp-content/db.php" ]; then
+    if grep -q "Query Monitor Database Class (Drop-in)" ./wp-content/db.php && [ ! -L "./wp-content/db.php" ]; then
+        rm -f ./wp-content/db.php
+        echo -e "\e[33mWarning: Removed broken ./wp-content/db.php\e[0m"
+    fi
+fi
+
 # Check again. If WordPress is installed, `wp rewrite flush` and exit.
-if wp core is-installed 2>/dev/null; then
+if is_wp_installed; then
     # wp core update-db
 
     wp cache flush
@@ -70,8 +103,8 @@ wp plugin install \
     user-switching
 
 # Create and protect the debug.log file.
-touch /var/www/html/wp-content/debug.log
-curl --fail --location --silent --output /dev/null http://localhost/wp-content/debug.log && echo -e "# Prevent access debug.log\n<FilesMatch \"^debug\.log\">\n    RedirectMatch 404 .*\n</FilesMatch>" >> /var/www/html/wp-content/.htaccess
+touch ./wp-content/debug.log
+curl --fail --location --silent --output /dev/null http://localhost/wp-content/debug.log && echo -e "# Prevent access debug.log\n<FilesMatch \"^debug\.log\">\n    RedirectMatch 404 .*\n</FilesMatch>" >> ./wp-content/.htaccess
 
 wp eval 'wp_mail("you@example.com", "Installation Complete", "WordPress has been successfully installed.");'
 
