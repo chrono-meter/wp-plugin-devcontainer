@@ -3,13 +3,18 @@
 (allow-domain) {
     reload 10s
     forward . 8.8.8.8
-    log
+    # log
 }
 
 # Allowlist for external domains. (resolve via the internet)
 # Domain and its subdomains are allowed.
 
 # User allowed domains.
+
+# Wordfence-related domains
+wordfence.com {
+    import allow-domain
+}
 
 # End of user allowed domains
 
@@ -24,6 +29,9 @@ vscode.blob.core.windows.net {
     import allow-domain
 }
 vscode.download.prss.microsoft.com {
+    import allow-domain
+}
+api.individual.githubcopilot.com {
     import allow-domain
 }
 proxy.individual.githubcopilot.com {
@@ -47,6 +55,11 @@ debian.org {
     import allow-domain
 }
 debian.map.fastlydns.net {
+    import allow-domain
+}
+
+# NTP-related domains
+pool.ntp.org {
     import allow-domain
 }
 
