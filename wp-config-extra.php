@@ -67,3 +67,18 @@ define( 'QM_ENABLE_CAPS_PANEL', true );
 
 // Common workaround for PHP version exposed to the public.
 header_remove( 'X-Powered-By' );
+
+// Define your custom constants below this line.
+
+// ini_set( 'memory_limit', '128M' );
+
+// https://github.com/rhubarbgroup/redis-cache/#configuration
+// define( 'WP_REDIS_DISABLED', true );
+// define( 'WP_REDIS_SCHEME', 'tcp' );
+// define( 'WP_REDIS_HOST', 'redis' );
+// define( 'WP_REDIS_PORT', 6379 );
+// define( 'WP_REDIS_DATABASE', 0 );
+// define( 'WP_REDIS_TIMEOUT', 1 );
+// define( 'WP_REDIS_READ_TIMEOUT', 1 );
+// define( 'WP_REDIS_RETRY_INTERVAL', null );
+// define( 'WP_REDIS_PERSISTENT', false );
