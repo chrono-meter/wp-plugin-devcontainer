@@ -18,20 +18,73 @@ wordfence.com {
 
 # End of user allowed domains
 
-# Visual Studio Code-related domains
-visualstudio.com {
+# Visual Studio Code-related domains, see https://code.visualstudio.com/docs/setup/network
+update.code.visualstudio.com {
     import allow-domain
 }
-vsassets.io {
+code.visualstudio.com {
     import allow-domain
 }
-vscode.blob.core.windows.net {
+go.microsoft.com {
+    import allow-domain
+}
+marketplace.visualstudio.com {
+    import allow-domain
+}
+gallery.vsassets.io {
+    import allow-domain
+}
+gallerycdn.vsassets.io {
+    import allow-domain
+}
+rink.hockeyapp.net {
+    import allow-domain
+}
+raw.githubusercontent.com {
+    import allow-domain
+}
+vsmarketplacebadges.dev {
+    import allow-domain
+}
+vscode-cdn.net {
     import allow-domain
 }
 vscode.download.prss.microsoft.com {
     import allow-domain
 }
+download.visualstudio.microsoft.com {
+    import allow-domain
+}
+vscode-sync.trafficmanager.net {
+    import allow-domain
+}
+vscode-sync-insiders.trafficmanager.net {
+    import allow-domain
+}
+vscode.dev {
+    import allow-domain
+}
+vscode-unpkg.net {
+    import allow-domain
+}
+default.exp-tas.com {
+    import allow-domain
+}
+
+vscode.blob.core.windows.net {
+    import allow-domain
+}
+
+api.githubcopilot.com {
+    import allow-domain
+}
 api.individual.githubcopilot.com {
+    import allow-domain
+}
+exp.individual.githubcopilot.com {
+    import allow-domain
+}
+origin-tracker.individual.githubcopilot.com {
     import allow-domain
 }
 proxy.individual.githubcopilot.com {
