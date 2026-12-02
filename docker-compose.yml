@@ -18,7 +18,7 @@ services:
         target: /var/www/html/wp-cli.yml
 
     volumes:
-      - "..:/var/www/html/.workspace"
+      # - "..:/var/www/html/.workspace"
 
       # persistent storage
       - "../.vscode:/var/www/html/.vscode"
@@ -32,7 +32,7 @@ services:
       # - "your-ssl.pem:/var/www/ssl-cert-snakeoil.pem:ro"
 
       # Database initialization files, `wp import` will be executed after "wp-config.php" is created, if WordPress is not already installed.
-      - "../backup.sql.gz:/init.sql.gz"
+      # - "../backup.sql.gz:/init.sql.gz"
 
       # Uncomment the following lines if you want to control outgoing connections using CoreDNS.
       # - "./coredns.caddyfile:/etc/coredns/Corefile"
