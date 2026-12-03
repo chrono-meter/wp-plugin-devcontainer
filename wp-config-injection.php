@@ -54,6 +54,13 @@
 	}
 } )();
 
+$GLOBALS['wp_filter']['site_url'][10][] = array(
+	'accepted_args' => 4,
+	'function'      => function ( string $url, string $path, string|null $scheme, int|null $blog_id ) {
+		return rtrim( getenv( 'WORDPRESS_URL' ) ?: 'http://localhost', '/' ) . '/' . ltrim( $path, '/' );  // phpcs:ignore Universal.Operators.DisallowShortTernary.Found
+	},
+);
+
 $GLOBALS['wp_filter']['cron_request'][10][] = array(
 	'accepted_args' => 1,
 	'function'      => function ( $args ) {
