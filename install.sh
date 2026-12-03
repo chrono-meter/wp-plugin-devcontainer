@@ -40,20 +40,22 @@ echo "require_once __DIR__ . '/.devcontainer/wp-config-extra.php';" | wp config 
     --extra-php
 
 # If "/init.sql.*" exists, import it into the database.
-if [ -f "/init.sql" ]; then
-    wp db import /init.sql
-elif [ -f "/init.sql.gz" ]; then
-    gunzip -c /init.sql.gz | wp db import -
-elif [ -f "/init.sql.bz2" ]; then
-    bunzip2 -c /init.sql.bz2 | wp db import -
-elif [ -f "/init.sql.xz" ]; then
-    xz -dc /init.sql.xz | wp db import -
-elif [ -f "/init.sql.zip" ]; then
-    unzip -p /init.sql.zip | wp db import -
-# elif [ -f "/init.sql.lz4" ]; then
-#     lz4 -dc /init.sql.lz4 | wp db import -
-# elif [ -f "/init.sql.zst" ]; then
-#     zstd -dc /init.sql.zst | wp db import -
+if ! is_wp_installed; then
+    if [ -f "/init.sql" ]; then
+        wp db import /init.sql
+    elif [ -f "/init.sql.gz" ]; then
+        gunzip -c /init.sql.gz | wp db import -
+    elif [ -f "/init.sql.bz2" ]; then
+        bunzip2 -c /init.sql.bz2 | wp db import -
+    elif [ -f "/init.sql.xz" ]; then
+        xz -dc /init.sql.xz | wp db import -
+    elif [ -f "/init.sql.zip" ]; then
+        unzip -p /init.sql.zip | wp db import -
+    # elif [ -f "/init.sql.lz4" ]; then
+    #     lz4 -dc /init.sql.lz4 | wp db import -
+    # elif [ -f "/init.sql.zst" ]; then
+    #     zstd -dc /init.sql.zst | wp db import -
+    fi
 fi
 
 # Check and remove broken "db.php".
