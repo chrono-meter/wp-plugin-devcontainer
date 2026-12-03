@@ -151,7 +151,7 @@ getcomposer.org {
 }
 
 # npm-related domains
-npmjs.com {
+registry.npmjs.org {
     import allow-domain
 }
 
