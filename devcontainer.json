@@ -252,6 +252,16 @@
                             "--user=${env:WORDPRESS_INSTALL_ADMIN_USER}",
                         ],
                     },
+                    // https://wordpress.github.io/gutenberg/?path=/docs/design-system-using-with-ai--docs
+                    "wordpress-design-system": {
+                        "command": "npx",
+                        "args": [
+                            "-y",
+                            "--ignore-scripts",
+                            "--min-release-age=2",
+                            "@wordpress/design-system-mcp@latest",
+                        ],
+                    },
                 },
             },
         },
