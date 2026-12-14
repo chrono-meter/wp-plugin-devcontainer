@@ -22,6 +22,7 @@ ini_set( 'post_max_size', PHP_INT_MAX );
  * Enable debug features.
  *
  * @link https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/
+ * @link https://make.wordpress.org/core/2026/11/19/miscellaneous-developer-changes-in-wordpress-7-2/#wp_debug-is-enabled-by-default-for-the-local-environment-type
  */
 define( 'WP_DEBUG', true );
 define( 'WP_DEBUG_LOG', true );  // Enable Debug logging to the /wp-content/debug.log file

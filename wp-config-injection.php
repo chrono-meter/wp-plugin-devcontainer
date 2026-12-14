@@ -25,7 +25,7 @@
 				 * @link https://developers.cloudflare.com/fundamentals/reference/http-headers/#cf-visitor
 				 */
 				$cf_visitor = json_decode( $_SERVER['HTTP_CF_VISITOR'], true );
-				if ( isset( $cf_visitor['scheme'] ) ) {
+				if ( JSON_ERROR_NONE === json_last_error() && isset( $cf_visitor['scheme'] ) ) {
 					$scheme = $cf_visitor['scheme'];
 				}
 			}
